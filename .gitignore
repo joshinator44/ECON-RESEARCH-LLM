@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# MacOS junk
+.DS_Store
+
+# Data and outputs
+data/
+scratch/
+outputs/
+*.jsonl
+*.log
+
+# PDFs
+*.pdf

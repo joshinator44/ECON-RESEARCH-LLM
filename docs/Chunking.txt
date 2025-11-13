@@ -1,0 +1,18 @@
+How the chunking works
+
+Extracts text page-by-page from each PDF with a layout-aware reader (better ordering than simple copy/paste).
+
+Removes recurring boilerplate (e.g., disclaimers, footers, links) that would add noise.
+
+Finds natural section boundaries (e.g., “Key Takeaways,” “What’s Changed,” “Valuation Methodology and Risks,” etc.) and uses them as primary split points.
+
+Within each section, splits on paragraph breaks, then “packs” paragraphs into chunks of ~1,000 tokens (a token ≈ a word piece) with ~10–15% overlap so ideas aren’t cut in half.
+
+Detects exhibits/tables labels (e.g., “Exhibit 1”) and keeps them separate from narrative text (we can parse numbers later if needed).
+
+Tags each chunk with helpful metadata: document ID, date (if available), section name, position in the report, token count, whether it contains an exhibit, and any years mentioned (e.g., 2024).
+
+Writes the result as a JSONL file (one chunk per line) so we can:
+• run sentiment or topic extraction per chunk,
+• filter by year/company/section, and
+• reliably cite back to the source text.
