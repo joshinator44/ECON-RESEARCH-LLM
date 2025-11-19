@@ -1,19 +1,29 @@
 # Rafael Test - Efficient Analyzer
 
-This folder contains tools for Professor La Porta to efficiently analyze analyst reports.
+---
 
-## Files in This Folder
+## 📁 Files You Need
 
-- **`efficient_analyzer.py`** - Main script (two-phase: extract then query)
-- **`QUICK_START.md`** - **START HERE** - Simple guide for running the analyzer
-- **`EFFICIENT_ANALYZER_GUIDE.md`** - Detailed technical documentation
-- **`rafael_chunker.py`** - Converts PDFs into chunks (already done for Apple)
-- **`rafael_analyzer.py`** - Old script (slower, more expensive - use new one instead)
-- **`outputs/`** - Folder with chunk files and cached data
+### **🚀 START HERE: `QUICK_START.md`**
+→ **Read this first!** Step-by-step instructions for Professor La Porta
 
-## Quick Commands
+### **💻 `efficient_analyzer.py`**
+→ The main analyzer script (you run this)
 
-### Extract Data (Run Once, Costs Money)
+### **📊 `outputs/`**
+→ Folder containing chunk files and cache files
+- `apple_2025_chunks.jsonl` - Pre-chunked Apple reports (ready to analyze)
+- `apple_cache.json` - Cached extracted data (created after first run)
+- You can also analyze AMD, Uber, or any company - see QUICK_START.md
+
+### **📚 `archive/`**
+→ Old/reference files (ignore these - kept for reference only)
+
+---
+
+## 🎯 Two Commands You Need
+
+### **Step 1: Extract Data** (One-Time, ~$3, 15 min)
 ```bash
 export OPENAI_API_KEY="your-key-here"
 
@@ -21,12 +31,14 @@ export OPENAI_API_KEY="your-key-here"
   --chunks Rafael_Test/outputs/apple_2025_chunks.jsonl \
   --cache Rafael_Test/outputs/apple_cache.json
 ```
+This processes all reports and costs money, but **only run once**.
 
-### Query Data (Unlimited, Free)
+### **Step 2: Query Data** (Unlimited, Free, Instant)
 ```bash
 /usr/local/bin/python3 Rafael_Test/efficient_analyzer.py query \
   --cache Rafael_Test/outputs/apple_cache.json
 ```
+After extraction, run this to ask questions. **Free and instant!**
 
 ## What Questions Can I Ask?
 
@@ -88,10 +100,19 @@ Enter choice (1-6 or q): 2
    Time frame:  2025, Next 12 months
 ```
 
+## Works with Any Company!
+
+The analyzer isn't limited to Apple - it works with **any chunk file**:
+- AMD reports in `data/chunks/amd_chunks.jsonl`
+- Uber reports in `data/chunks/uber_chunks_2024.jsonl`
+- Any new PDFs you chunk yourself (see QUICK_START.md for instructions)
+
+Just change the `--chunks` and `--cache` parameters to point to different files!
+
 ## For More Help
 
-- Read **`QUICK_START.md`** for step-by-step instructions
-- Read **`EFFICIENT_ANALYZER_GUIDE.md`** for technical details
+- Read **`QUICK_START.md`** for step-by-step instructions and examples with different companies
+- Read **`archive/EFFICIENT_ANALYZER_GUIDE.md`** for technical details
 - Ask Josh if you need help setting up or have questions
 
 ---

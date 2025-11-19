@@ -1,5 +1,25 @@
 # Quick Start Guide for Professor La Porta
 
+## 📁 Folder Organization
+
+```
+Rafael_Test/
+├── QUICK_START.md          ← You are here! Read this first
+├── README.md               ← Quick overview
+├── efficient_analyzer.py   ← Main script (you run this)
+├── outputs/                ← Data files
+│   ├── apple_2025_chunks.jsonl    (pre-chunked reports)
+│   └── apple_cache.json           (created after extraction)
+└── archive/                ← Old files (ignore these)
+```
+
+**You only need 3 things:**
+1. This guide (`QUICK_START.md`)
+2. The script (`efficient_analyzer.py`)
+3. The data (`outputs/apple_2025_chunks.jsonl`)
+
+---
+
 ## What This Tool Does
 
 The **Efficient Analyzer** lets you ask questions about analyst reports **without paying for each question**:
@@ -25,12 +45,43 @@ export OPENAI_API_KEY="your-api-key-here"
 
 ## Step 2: Extract Data (One-Time Setup)
 
-This processes your reports and costs money, but you only do it **once per set of reports**:
+This processes your reports and costs money, but you only do it **once per set of reports**.
+
+### Example 1: Apple Reports (Pre-chunked)
 
 ```bash
 /usr/local/bin/python3 Rafael_Test/efficient_analyzer.py extract \
   --chunks Rafael_Test/outputs/apple_2025_chunks.jsonl \
   --cache Rafael_Test/outputs/apple_cache.json \
+  --model gpt-4o-mini
+```
+
+### Example 2: AMD Reports (From main data folder)
+
+```bash
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py extract \
+  --chunks data/chunks/amd_chunks.jsonl \
+  --cache Rafael_Test/outputs/amd_cache.json \
+  --model gpt-4o-mini
+```
+
+### Example 3: Uber Reports
+
+```bash
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py extract \
+  --chunks data/chunks/uber_chunks_2024.jsonl \
+  --cache Rafael_Test/outputs/uber_cache.json \
+  --model gpt-4o-mini
+```
+
+### Example 4: Any Other Company
+
+**The analyzer works with ANY chunk file!** Just point it to your chunks:
+
+```bash
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py extract \
+  --chunks path/to/your_chunks.jsonl \
+  --cache path/to/your_cache.json \
   --model gpt-4o-mini
 ```
 
@@ -60,12 +111,27 @@ This processes your reports and costs money, but you only do it **once per set o
 
 ## Step 3: Query Data (Free & Instant)
 
-Once you have the cache, run queries **instantly and free**:
+Once you have the cache, run queries **instantly and free** - just point to whichever cache file you created:
 
+**For Apple:**
 ```bash
 /usr/local/bin/python3 Rafael_Test/efficient_analyzer.py query \
   --cache Rafael_Test/outputs/apple_cache.json
 ```
+
+**For AMD:**
+```bash
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py query \
+  --cache Rafael_Test/outputs/amd_cache.json
+```
+
+**For Uber:**
+```bash
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py query \
+  --cache Rafael_Test/outputs/uber_cache.json
+```
+
+**For any company:** Just use the cache file you created in Step 2!
 
 ### Interactive Menu
 
@@ -324,6 +390,58 @@ Look for this at the end:
 The cache is JSON, so you can inspect it:
 ```bash
 cat Rafael_Test/outputs/apple_cache.json | python3 -m json.tool | less
+```
+
+---
+
+## Working with New Companies (Creating Chunk Files)
+
+**Already have chunks?** Skip this section - you already have files in `data/chunks/` like:
+- `apple_2025_chunks.jsonl` (ready to use!)
+- `amd_chunks.jsonl` (ready to use!)
+- `uber_chunks_2024.jsonl` (ready to use!)
+
+**Have new PDFs you want to analyze?** You need to create chunks first:
+
+### Step 1: Put PDFs in a folder
+
+```bash
+# Create a folder for your company
+mkdir -p data/raw/YourCompany/
+
+# Copy your PDFs there
+# (drag and drop or use cp command)
+```
+
+### Step 2: Create chunks using the chunker tool
+
+The chunker tool is in `archive/rafael_chunker.py` (kept for reference):
+
+```bash
+# Example: Chunk Microsoft reports
+/usr/local/bin/python3 archive/rafael_chunker.py \
+  --input data/raw/Microsoft/ \
+  --output data/chunks/microsoft_chunks.jsonl
+```
+
+**What this does:**
+- Reads all PDFs from the input folder
+- Splits them into ~1000 token chunks
+- Saves to a JSONL file ready for the analyzer
+
+### Step 3: Use your new chunks
+
+Once you have the chunk file, use it with the analyzer:
+
+```bash
+# Extract (one-time cost)
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py extract \
+  --chunks data/chunks/microsoft_chunks.jsonl \
+  --cache Rafael_Test/outputs/microsoft_cache.json
+
+# Query (free, unlimited)
+/usr/local/bin/python3 Rafael_Test/efficient_analyzer.py query \
+  --cache Rafael_Test/outputs/microsoft_cache.json
 ```
 
 ---
